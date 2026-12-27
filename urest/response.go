@@ -31,6 +31,14 @@ func (o *Response[T]) MuteError() {
 	o.muteError = true
 }
 
+func (o *Response[T]) SetCookie(cookie *http.Cookie) {
+	http.SetCookie(o.w, cookie)
+}
+
+func (o *Response[T]) SetHeader(key, value string) {
+	o.w.Header().Set(key, value)
+}
+
 func (o *Response[T]) NotTrace() {
 	o.notTrace = true
 }
