@@ -187,8 +187,7 @@ func (o *Router) handle(method string, path string, onRequest OnRequest) error {
 		name := o.RequestName(r)
 		defer uerr.Recover(func(err string) {
 			o.log.Error(name, err)
-			w.WriteHeader(http.StatusInternalServerError)
-			w.Write([]byte(err))
+			http.Error(w, http.StatusText(http.StatusInternalServerError), http.StatusInternalServerError)
 		})
 		onRequest(w, r)
 	})

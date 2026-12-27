@@ -21,6 +21,7 @@ type Response[T any] struct {
 	contentType string
 	muteError   bool
 	notTrace    bool
+	recovered   bool
 }
 
 func (o *Response[T]) Ok() bool {
@@ -174,6 +175,10 @@ func (o *Response[T]) makeContent() {
 		}{
 			Error:     fmt.Sprint(o.Error),
 			ErrorCode: o.ErrorCode,
+		}
+		if o.recovered {
+			v.Error = http.StatusText(http.StatusInternalServerError)
+			v.ErrorCode = 0
 		}
 		if !(o.Error == nil || v.Error == "") || v.ErrorCode != 0 {
 			o.body, _ = ujson.MarshalLowerCase(v)
