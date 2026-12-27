@@ -45,6 +45,12 @@ func (o *DualServer) WithLogRequests(use bool) *DualServer {
 	return o
 }
 
+func (o *DualServer) WithLogFilter(f func(*http.Request) bool) *DualServer {
+	o.s.WithLogFilter(f)
+	o.tls.WithLogFilter(f)
+	return o
+}
+
 func (o *DualServer) WithLogErrors(use bool) *DualServer {
 	o.s.WithLogErrors(use)
 	o.tls.WithLogErrors(use)
