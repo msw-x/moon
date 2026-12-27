@@ -33,9 +33,9 @@ func Handle[RequestData any, ResponseData any](
 		}
 		var request Request[RequestData]
 		var response Response[ResponseData]
+		response.w = w
 		execHeader(r.Header, &response, header)
 		request.r = r
-		response.w = w
 		if response.Ok() {
 			response.Error = request.readBody()
 			if response.Ok() {
