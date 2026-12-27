@@ -198,10 +198,9 @@ func (o *Server) IsTls() bool {
 
 func (o *Server) LogRequest(mux http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if o.logFilter != nil {
-			if !o.logFilter(r) {
-				return
-			}
+		if o.logFilter != nil && !o.logFilter(r) {
+			mux.ServeHTTP(w, r)
+			return
 		}
 		name := RequestNameX(r, o.xRemoteAddress)
 		o.log.Debug(name)
